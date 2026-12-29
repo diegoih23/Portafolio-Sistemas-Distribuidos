@@ -1,80 +1,117 @@
-<div align="center">
+# 🧠 Práctica 4 — IPC, sockets TCP y asignación de pedidos
 
-# 🧠 Práctica 4 — IPC, sockets TCP y asignación inteligente
+## 📌 Descripción
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![TCP](https://img.shields.io/badge/Red-TCP-0891B2?style=for-the-badge)
-![Ollama](https://img.shields.io/badge/IA-Ollama-111827?style=for-the-badge)
-
-</div>
-
-La práctica implementa el flujo:
+La práctica combina comunicación entre procesos con `multiprocessing.Queue` y
+comunicación TCP entre un gateway y dos workers:
 
 ```text
-productor (proceso) → Queue IPC → procesador (proceso) → main → gateway TCP
-                                                               ↓
-                                             worker TCP 7001 / worker TCP 7002
+productor → Queue IPC → procesador → main → gateway:6000
+                                             ├── worker:7001
+                                             └── worker:7002
 ```
 
-El gateway consulta a Ollama para seleccionar un worker usando distancia y
-carga. Si Ollama no está disponible, utiliza una regla fija que elige el nodo
-con menor costo. Esto permite ejecutar y probar la práctica aun sin instalar
-Ollama.
+El gateway intenta usar Ollama para elegir el worker y, si no está disponible,
+usa una regla determinista basada en distancia y carga.
 
-## 🧭 Índice
+## 📦 Requisitos
 
-- [Ejecución local](#-ejecución-local)
-- [Configuración remota](#-configuración-remota)
-- [Componentes](#-qué-se-implementó)
-- [Preguntas de control](#-preguntas-de-control)
+- Python 3.10 o superior.
+- La dependencia `requests`.
+- Ollama es opcional. Sin Ollama se usa el modo de respaldo.
 
-## Ejecución local
+## ⚙️ Instalación
 
-Desde `Practica4/`, en cuatro terminales:
+Desde `Practica4/`:
 
 ```bash
-python worker.py 7001
-python worker.py 7002
-python gateway-system/gateway.py
-USE_OLLAMA=0 python main.py
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install requests
 ```
 
-Para usar Ollama, levántalo y cambia la última orden por:
+En Windows PowerShell:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+py -m pip install requests
+```
+
+## ▶️ Ejecución local
+
+Activa el entorno virtual y abre cuatro terminales, todas ubicadas en
+`Practica4/`.
+
+**Terminal 1 — worker 7001**
 
 ```bash
-OLLAMA_MODEL=codegeex4 python main.py
+python3 worker.py 7001
 ```
 
-La dependencia externa es `requests` (`python -m pip install requests`). Los
-workers pueden estar en otras computadoras. En el gateway remoto se configura:
+**Terminal 2 — worker 7002**
 
 ```bash
-WORKERS=192.168.1.20:7001,192.168.1.21:7002 python gateway-system/gateway.py
+python3 worker.py 7002
 ```
 
-## 🌐 Configuración remota
+**Terminal 3 — gateway**
 
-El servidor central puede apuntar a otro gateway con `GATEWAY_HOST` y
-`GATEWAY_PORT`.
+```bash
+python3 gateway-system/gateway.py
+```
 
-## Qué se implementó
+**Terminal 4 — productor, procesador y cliente TCP**
 
-- `productor.py`: genera pedidos con cliente, destino, prioridad y distancias.
-- `procesador.py`: transforma los pedidos dentro de la cola IPC.
-- `agente_ia.py`: integra la API HTTP de Ollama y ofrece fallback determinista.
-- `gateway.py`: recibe pedidos y los distribuye por TCP.
-- `worker.py`: recibe y simula la ejecución del pedido.
-- `main.py`: coordina los procesos IPC y envía los pedidos al gateway.
+```bash
+USE_OLLAMA=0 python3 main.py
+```
 
-## Preguntas de control
+Se deben observar pedidos en `main`, el gateway y al menos uno de los workers.
+Detén los procesos con `Ctrl+C`.
 
-1. IPC usa mecanismos del mismo sistema operativo, como `multiprocessing.Queue`;
-   TCP intercambia bytes entre hosts mediante una conexión de red.
-2. No comparten memoria: el pedido se serializa como JSON y viaja por TCP.
-3. Deben viajar el identificador, prioridad, distancia y estado/carga de los
-   nodos. Sin carga, la decisión puede saturar un worker.
-4. Si un worker se desconecta, el gateway registra el error; en un sistema
-   productivo se debe reintentar o devolver el pedido a una cola durable.
-5. IA aporta valor cuando hay múltiples variables y patrones cambiantes;
-   reglas fijas son preferibles cuando se requiere una decisión rápida,
-   explicable y completamente determinista.
+## 🤖 Ejecución con Ollama (opcional)
+
+Con Ollama instalado y un modelo disponible:
+
+```bash
+ollama serve
+ollama pull codegeex4
+OLLAMA_MODEL=codegeex4 python3 main.py
+```
+
+El gateway escucha en el puerto `6000`. Los workers predeterminados son
+`127.0.0.1:7001` y `127.0.0.1:7002`.
+
+## 🌐 Workers en otros equipos
+
+En el equipo donde se ejecuta el gateway:
+
+```bash
+WORKERS=192.168.1.20:7001,192.168.1.21:7002 python3 gateway-system/gateway.py
+```
+
+En el equipo de `main`, si el gateway es remoto:
+
+```bash
+GATEWAY_HOST=192.168.1.10 GATEWAY_PORT=6000 USE_OLLAMA=0 python3 main.py
+```
+
+Los puertos TCP deben estar permitidos por el firewall.
+
+## 📂 Componentes
+
+| Archivo | Responsabilidad |
+|---|---|
+| `main.py` | Inicia los procesos IPC y envía pedidos al gateway |
+| `cliente_system/ipc_system/controls/productor.py` | Genera pedidos |
+| `cliente_system/ipc_system/controls/procesador.py` | Procesa la cola IPC |
+| `gateway-system/gateway.py` | Selecciona y contacta un worker |
+| `worker.py` | Atiende pedidos TCP |
+| `agente_ia.py` | Ollama y respaldo determinista |
+
+## ✅ Resultado esperado
+
+Cada pedido debe terminar con una respuesta `ok` en el worker seleccionado. Si
+Ollama no responde, el gateway muestra que utiliza `reglas-fijas`; esto no es un
+error.

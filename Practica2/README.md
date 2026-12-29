@@ -1,71 +1,91 @@
-<div align="center">
+# 🔁 Práctica 2 — Comunicación mediante archivos
 
-# 🔁 Práctica 2 — Comunicación por archivos
+## 📌 Descripción
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![IPC](https://img.shields.io/badge/Comunicaci%C3%B3n-Archivos-0891B2?style=for-the-badge)
+La práctica demuestra una comunicación cliente-servidor básica mediante dos
+archivos compartidos. El servidor vigila `entrada_servidor.txt`, convierte un
+entero decimal no negativo a binario y escribe el resultado en
+`salida_servidor.txt`.
 
-Cliente y servidor intercambian un número decimal mediante archivos compartidos.
-El servidor lo convierte a binario y publica la respuesta.
-
-</div>
-
-## 🧭 Índice
-
-- [Requisitos](#-requisitos)
-- [Ejecución](#-ejecución)
-- [Prueba rápida](#-prueba-rápida)
-- [Estructura](#-estructura)
+> **Estado del repositorio:** actualmente solo está incluido el proceso
+> servidor. No se debe ejecutar `cliente/cliente.py`, porque ese archivo no
+> forma parte de esta carpeta. La solicitud se realiza escribiendo directamente
+> en el archivo de entrada.
 
 ## 📦 Requisitos
 
 - Python 3.10 o superior.
-- Dos terminales en el mismo equipo, o una carpeta compartida entre equipos.
-
-No requiere instalar dependencias externas.
-
-## ▶️ Ejecución
-
-Desde `Practica2/`, abre dos terminales.
-
-**Terminal 1 — servidor:**
+- Dos terminales.
+- No requiere dependencias externas.
 
 ```bash
-python servidor.py
+python3 --version
 ```
 
-**Terminal 2 — cliente:**
+## ▶️ Ejecución paso a paso
+
+Desde la raíz del repositorio:
+
+### 1. Iniciar el servidor
 
 ```bash
-python cliente/cliente.py
+cd Practica2
+python3 servidor.py
 ```
 
-Escribe un entero decimal, por ejemplo `9688`. El cliente mostrará su
-representación binaria. Escribe `salir` para terminar; el servidor se detiene
-con `Ctrl+C`.
+El servidor crea automáticamente la carpeta `comunicacion/` y sus archivos.
+Mantén esta terminal abierta.
 
-## 🧪 Prueba rápida
+### 2. Enviar una solicitud
 
-El archivo `comunicacion/entrada_servidor.txt` contiene la solicitud y
-`comunicacion/salida_servidor.txt` contiene la respuesta. También se puede
-probar el conversor sin iniciar procesos:
+En otra terminal, desde `Practica2/`:
 
 ```bash
-python -c "from servidor import procesar_mensaje; print(procesar_mensaje('10'))"
+printf '10' > comunicacion/entrada_servidor.txt
+cat comunicacion/salida_servidor.txt
+```
+
+Resultado esperado:
+
+```text
+1010
+```
+
+El servidor procesa cada cambio del archivo aproximadamente una vez por
+segundo. Para probar otro valor, sobrescribe el archivo:
+
+```bash
+printf '9688' > comunicacion/entrada_servidor.txt
+cat comunicacion/salida_servidor.txt
+```
+
+### 3. Detener el servidor
+
+En la terminal del servidor, presiona `Ctrl+C`.
+
+## 🧪 Prueba sin iniciar el servidor
+
+```bash
+python3 -c "from servidor import procesar_mensaje; print(procesar_mensaje('10'))"
 ```
 
 Resultado esperado: `1010`.
+
+También se validan entradas incorrectas:
+
+```bash
+python3 -c "from servidor import procesar_mensaje; print(procesar_mensaje('-1'))"
+```
 
 ## 📂 Estructura
 
 ```text
 Practica2/
+├── README.md
 ├── servidor.py
-├── cliente/cliente.py
-└── comunicacion/
+└── comunicacion/                 # se crea al ejecutar el servidor
     ├── entrada_servidor.txt
     └── salida_servidor.txt
 ```
 
-El flujo demostrado es: **cliente → archivo de entrada → servidor → archivo
-de salida → cliente**.
+Flujo: **solicitud → archivo de entrada → servidor → archivo de salida**.

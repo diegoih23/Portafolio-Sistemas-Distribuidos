@@ -2,165 +2,56 @@
 
 # 🌐 Portafolio de Sistemas Distribuidos
 
-### Explorando, construyendo y documentando el mundo de los sistemas distribuidos
+### Prácticas, implementaciones y evidencias académicas
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=20&duration=3500&pause=900&color=22D3EE&center=true&vCenter=true&width=750&lines=Portafolio+acad%C3%A9mico;Pr%C3%A1cticas%2C+informes+y+aprendizajes;Aprender+haciendo%2C+documentar+para+mejorar" alt="Texto animado: portafolio académico" />
-
-<br>
-
-<img src="https://img.shields.io/badge/Tipo-Portafolio%20acad%C3%A9mico-0B1F3A?style=for-the-badge&logo=github&logoColor=white" alt="Tipo: portafolio académico" />
-<img src="https://img.shields.io/badge/Enfoque-Sistemas%20Distribuidos-0891B2?style=for-the-badge&logo=icloud&logoColor=white" alt="Enfoque: sistemas distribuidos" />
-<img src="https://img.shields.io/badge/Idioma-Espa%C3%B1ol-164E63?style=for-the-badge" alt="Idioma: español" />
-
-<br><br>
-
-[📂 Explorar prácticas](#-prácticas-y-evidencias) ·
-[📄 Consultar informe](#-documentación-académica) ·
-[🎯 Objetivo](#-objetivo-del-portafolio)
+![Asignatura](https://img.shields.io/badge/Asignatura-Sistemas%20Distribuidos-0B1F3A?style=for-the-badge)
+![Idioma](https://img.shields.io/badge/Idioma-Espa%C3%B1ol-0891B2?style=for-the-badge)
+![Estado](https://img.shields.io/badge/Estado-Portafolio%20acad%C3%A9mico-164E63?style=for-the-badge)
 
 </div>
 
----
+Repositorio académico de la asignatura **Sistemas Distribuidos**. Cada carpeta
+contiene la guía de la práctica, el código cuando corresponde y el documento o
+las evidencias entregadas.
 
 ## 🧭 Navegación
 
-<details open>
-<summary><strong>Mostrar u ocultar el índice</strong></summary>
+| Práctica | Tema | Tipo | Guía |
+|---:|---|---|---|
+| 1 | Arquitecturas distribuidas | Informe | [README](./Practica1/README.md) |
+| 2 | Comunicación mediante archivos | Ejecutable | [README](./Practica2/README.md) |
+| 3 | Sincronización de procesos | Ejecutable | [README](./Practica3/README.md) |
+| 4 | IPC, TCP y asignación de pedidos | Ejecutable | [README](./Practica4/README.md) |
+| 5 | MQTT, SQLite y RabbitMQ | Ejecutable | [README](./Practica5/README.md) |
+| 6 | Microservicio de monitoreo con RabbitMQ | Ejecutable | [README](./Practica6/README.md) |
+| 7 | Algoritmos de sincronización | Informe | [README](./Practica7/README.md) |
+| 8 | — | **Reservada** | No modificar |
+| 9 | Exclusión mutua distribuida | Ejecutable | [README](./Practica9/README.md) |
+| 10 | Elección de coordinador: Bully | Ejecutable | [README](./Practica10/README.md) |
+| 11 | SyncChat distribuido | Ejecutable | [README](./Practica11/README.md) |
 
-- [📘 Presentación](#-presentación)
-- [🎯 Objetivo del portafolio](#-objetivo-del-portafolio)
-- [📂 Estructura del repositorio](#-estructura-del-repositorio)
-- [🧪 Prácticas y evidencias](#-prácticas-y-evidencias)
-- [📄 Documentación académica](#-documentación-académica)
-- [🧠 Aprendizajes](#-aprendizajes)
-- [👨‍🎓 Autor](#-autor)
+> **Importante:** la Práctica 8 se conserva sin cambios, tal como se solicitó.
 
-</details>
+## 🗂️ Cómo usar el repositorio
 
----
+1. Entra en la carpeta de la práctica que deseas revisar.
+2. Lee su `README.md` completo antes de ejecutar comandos.
+3. Ejecuta los comandos desde la carpeta indicada en cada guía.
+4. Consulta la sección **Verificación** para comprobar el resultado.
 
-## 📘 Presentación
+Las prácticas ejecutables especifican requisitos, instalación, arranque,
+pruebas y apagado. Las prácticas documentales indican directamente el PDF que
+debe revisarse.
 
-Este repositorio reúne materiales académicos relacionados con la asignatura de **Sistemas Distribuidos**. Su propósito es organizar las prácticas y la documentación elaborada durante el proceso de aprendizaje en un solo lugar, facilitando su consulta y seguimiento.
+## 📄 Evidencias académicas
 
-El portafolio se irá ampliando conforme se incorporen nuevas actividades, informes y evidencias. El contenido de cada sección debe consultarse en los archivos correspondientes del repositorio.
+Los informes y archivos entregados permanecen en la carpeta correspondiente:
 
-> [!NOTE]
-> Este repositorio tiene un propósito académico. La información y los materiales disponibles corresponden a los archivos que se han incorporado hasta el momento.
-
-## 🎯 Objetivo del portafolio
-
-- Organizar las prácticas y los documentos de la asignatura.
-- Mantener accesibles los informes y materiales entregados.
-- Facilitar la revisión del trabajo realizado durante el curso.
-- Registrar progresivamente los conocimientos y aprendizajes obtenidos.
-
-## 📂 Estructura del repositorio
-
-```text
-Portafolio-Sistemas-Distribuidos/
-├── Practica2/              # Comunicación mediante archivos
-├── Practica3/              # Sincronización con Spring Boot y React
-├── Practica4/              # IPC, sockets TCP y Ollama
-├── Practica5/              # MQTT, SQLite y RabbitMQ
-├── Practica6/              # Microservicios con RabbitMQ
-├── Veintimilla_Juan_ape_ 1distribuidos.pdf
-└── README.md
-```
-
-<details>
-<summary><strong>📁 ¿Qué contiene cada elemento?</strong></summary>
-
-| Elemento | Descripción |
-|---|---|
-| `Practica2/` | Comunicación cliente-servidor mediante archivos. [README](./Practica2/) |
-| `Practica3/` | Simulaciones de sincronización con Spring Boot y React. [README](./Practica3/) |
-| `Practica4/` | IPC, sockets TCP, workers y Ollama. [README](./Practica4/) |
-| `Practica5/` | Telemetría MQTT, SQLite y RabbitMQ. [README](./Practica5/) |
-| `Practica6/` | Microservicio Spring Boot conectado a RabbitMQ. [README](./Practica6/) |
-| `Veintimilla_Juan_ape_ 1distribuidos.pdf` | Documento PDF académico disponible en la raíz del repositorio. |
-| `README.md` | Página principal que presenta y organiza el portafolio. |
-
-</details>
-
----
-
-## 🧪 Prácticas y evidencias
-
-### 📌 Prácticas 2 a 6
-
-<details>
-<summary><strong>Consultar la carpeta de la práctica</strong></summary>
-
-Cada carpeta contiene un README independiente con requisitos, instalación,
-ejecución, verificación y apagado de su práctica.
-
-| Práctica | Guía de ejecución |
-|---|---|
-| 2 | [📂 Abrir README](./Practica2/README.md) |
-| 3 | [📂 Abrir README](./Practica3/README.md) |
-| 4 | [📂 Abrir README](./Practica4/README.md) |
-| 5 | [📂 Abrir README](./Practica5/README.md) |
-| 6 | [📂 Abrir README](./Practica6/README.md) |
-
-> La Práctica 1 se conserva únicamente como trabajo escrito y no requiere una guía de ejecución.
-
-</details>
-
----
-
-## 📄 Documentación académica
-
-En la raíz del repositorio se encuentra el siguiente documento:
-
-<div align="center">
-
-### 📑 Documento PDF
-
-**Veintimilla_Juan_ape_ 1distribuidos.pdf**
-
-[📖 Ver documento en GitHub](./Veintimilla_Juan_ape_%201distribuidos.pdf)
-
-</div>
-
-<details>
-<summary><strong>Información sobre el documento</strong></summary>
-
-El PDF se conserva como parte de la documentación académica del portafolio. Para conocer su título interno, contenido, metodología y conclusiones, consulta el documento original.
-
-</details>
-
----
-
-## 🧠 Aprendizajes
-
-El portafolio está pensado para reflejar el aprendizaje desarrollado durante la asignatura. A medida que se completen las actividades, esta sección podrá recoger reflexiones sustentadas en la experiencia real:
-
-- Conceptos estudiados y cómo se aplicaron.
-- Decisiones tomadas durante la resolución de cada práctica.
-- Problemas encontrados y cómo se abordaron.
-- Resultados obtenidos y aspectos que podrían mejorarse.
-
-> [!TIP]
-> Una buena evidencia académica no solo presenta el resultado: también explica el procedimiento, las decisiones y lo aprendido.
-
----
+- [Práctica 1](./Practica1/)
+- [Práctica 7](./Practica7/)
+- [Práctica 10](./Practica10/)
+- [Práctica 11](./Practica11/)
 
 ## 👨‍🎓 Autor
 
-<div align="center">
-
-### Juan Veintimilla
-
-Portafolio académico de la asignatura **Sistemas Distribuidos**.
-
-[![GitHub](https://img.shields.io/badge/GitHub-diegoih23-0B1F3A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/diegoih23)
-[![Repositorio](https://img.shields.io/badge/Repositorio-Portafolio-0891B2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/diegoih23/Portafolio-Sistemas-Distribuidos)
-
-<br>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0B1F3A,0891B2,22D3EE&height=100&section=footer" alt="Decoración azul y cian" />
-
-**Aprender · Practicar · Documentar · Mejorar**
-
-</div>
+**Juan Veintimilla** — Portafolio académico de Sistemas Distribuidos.
