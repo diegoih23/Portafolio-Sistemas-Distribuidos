@@ -25,12 +25,10 @@ las evidencias entregadas.
 | 5 | MQTT, SQLite y RabbitMQ | Ejecutable | [README](./Practica5/README.md) |
 | 6 | Microservicio de monitoreo con RabbitMQ | Ejecutable | [README](./Practica6/README.md) |
 | 7 | Algoritmos de sincronización | Informe | [README](./Practica7/README.md) |
-| 8 | — | **Reservada** | No modificar |
+| 8 | Sincronización de relojes y eventos | Ejecutable | [README](./Practica8/README.md) |
 | 9 | Exclusión mutua distribuida | Ejecutable | [README](./Practica9/README.md) |
 | 10 | Elección de coordinador: Bully | Ejecutable | [README](./Practica10/README.md) |
 | 11 | SyncChat distribuido | Ejecutable | [README](./Practica11/README.md) |
-
-> **Importante:** la Práctica 8 se conserva sin cambios, tal como se solicitó.
 
 ## 🗂️ Cómo usar el repositorio
 

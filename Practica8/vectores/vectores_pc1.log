@@ -1,0 +1,4 @@
+ENVIA a PC3 V=[1, 0, 0] 'mensajeA'
+RECIBE de PC3 V=[1, 1, 3] 'respuesta' | [1, 0, 0] -> [2, 1, 3]
+ENVIA a PC3 V=[1, 0, 0] 'mensajeA'
+RECIBE de PC3 V=[1, 1, 3] 'respuesta' | [1, 0, 0] -> [2, 1, 3]
