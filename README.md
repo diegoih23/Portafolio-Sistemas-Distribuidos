@@ -43,15 +43,6 @@ Las prácticas ejecutables especifican requisitos, instalación, arranque,
 pruebas y apagado. Las prácticas documentales indican directamente el PDF que
 debe revisarse.
 
-## 📄 Evidencias académicas
-
-Los informes y archivos entregados permanecen en la carpeta correspondiente:
-
-- [Práctica 1](./Practica1/)
-- [Práctica 7](./Practica7/)
-- [Práctica 10](./Practica10/)
-- [Práctica 11](./Practica11/)
-
 ## 👨‍🎓 Autor
 
 **Juan Veintimilla** — Portafolio académico de Sistemas Distribuidos.
